@@ -1,3 +1,6 @@
-﻿  Station.cpp
-C:\Users\sylvi\OneDrive - Université Clermont Auvergne\CPP\SAE.2.01\sae2.01\VEtudiant\TP 17\Station.cpp(15,16): warning C4244: '=' : conversion de 'double' en 'float', perte possible de données
-  TP 17.vcxproj -> C:\Users\sylvi\OneDrive - Université Clermont Auvergne\CPP\SAE.2.01\sae2.01\VEtudiant\x64\Debug\TP 17.exe
+﻿  main.cpp
+  Rectangle.cpp
+  Génération de code en cours...
+C:\Users\lucbr\Downloads\git sae\sae2.01\VEtudiant\TP 17\Rectangle.h(17,1): error C2143: erreur de syntaxe : absence de ';' avant '}'
+  (compiler le fichier source 'Rectangle.cpp')
+  
