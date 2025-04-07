@@ -1,17 +1,19 @@
 #include "Rect.h"
+#include <cmath>
 
 
-
-CRect::CRect(ARGB couleur, float temp, float tempMax, std::set<pDonne, trierParAnne> plage, float moyenne, float x, float y) {
-	m_couleur = couleur;
-	m_hauteur = static_cast<int> (std::round((temp * 250) / tempMax));
+CBatton::CBatton(ARGB couleur, float temp, float tempMax, std::set<pDonne, trierParAnne> plage, float moyenne, float x, float y,int anneeDepart) {
+	
+	m_hauteur = (temp * CStation::maxHeight) / tempMax;
+	m_couleur = MakeARGB(255,std::fabs((m_hauteur * 200 / CStation::maxHeight)),0,0);
 	m_moyenne = moyenne;
 	m_sPlage = plage;
 	this->x = x;
 	this->y = y;
+	m_ianneeDepart = anneeDepart;
 }
 
-bool CRect::collision(CRectangle rect)
+bool CBatton::collision(CRectangle rect)
 {
 	
 	return this->X() < rect.m_ptTopLeft.m_fX + rect.m_szSize.m_fWidth &&

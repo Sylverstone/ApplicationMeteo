@@ -8,18 +8,21 @@
 using pDonne = std::shared_ptr<CDonne>;
 using namespace LibGraph2;
 
-class CRect
+class CBatton
 {
 public:
 
-	CRect(ARGB couleur, float temp, float tempMax, std::set<pDonne, trierParAnne> plage, float moyenne,float x = 0, float y =0);
+	CBatton(ARGB couleur, float temp, float tempMax, std::set<pDonne, trierParAnne> plage, float moyenne,float x = 0, float y =0,int anneeDepart = 2006);
 
 	//getters
 	float getHauteur() const { return m_hauteur; }
 	float getWidth() const { return 20.f; }
 	float getMoyenne() const { return m_moyenne; }
+	int getAnneeDepart() const { return m_ianneeDepart; }
 	float X() { return x; }
 	float Y() { return y; }
+
+	
 	void setX(float nx) { x = nx; }
 	void setY(float ny) { y = ny; }
 
@@ -28,9 +31,11 @@ public:
 	std::set<pDonne, trierParAnne> getPlage() { return m_sPlage; }
 
 private:
+
 	float x;
 	float y;
 	float m_hauteur = 0;
+	int m_ianneeDepart;
 	std::set<pDonne, trierParAnne> m_sPlage;
 	float m_moyenne;
 	ARGB m_couleur;

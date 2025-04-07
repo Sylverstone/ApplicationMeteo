@@ -11,8 +11,8 @@ public:
 	CDonne(pDate date, float temp) { m_date = date; m_temperature = temp; }//constructeur
 
 	//getters
-	pDate getDate() { return m_date; }
-	float getTemp() { return m_temperature; }
+	pDate getDate() const { return m_date; }
+	float getTemp() const { return m_temperature; }
 
 private:
 	pDate m_date;

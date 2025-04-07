@@ -2,6 +2,7 @@
 #include "Station.h"
 #include <iostream>
 #include <vector>
+
 float CStation::moyenneTemp() {
 	float moyenne;
 	float sum = 0;
@@ -86,7 +87,6 @@ CStation::sDonne CStation::getGroupedData(size_t yearPerData)
 	if(annee != anneeDepart)
 		addDataToGroupedData(data, anneeDepart, sumTemp / nbElementInSumTemp);
 
-	std::cout << 1;
 	return data;
 }
 
@@ -109,6 +109,7 @@ CStation::sDonne CStation::getDataDecennie(int anneeCible, size_t yearPerDecade)
 		sumTemp += (*it)->getTemp();
 		nbElementInSumTemp++;
 	}
-
+	if (it == m_sDonnes.end())
+		data.insert(std::make_shared<CDonne>(std::make_shared<CDate>(annee, 1), sumTemp / nbElementInSumTemp));
 	return data;
 }

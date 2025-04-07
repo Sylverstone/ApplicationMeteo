@@ -85,9 +85,9 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClCompile Include="Batton.cpp" />
     <ClCompile Include="CDonne.cpp" />
     <ClCompile Include="Date.cpp" />
+    <ClCompile Include="Graph.cpp" />
     <ClCompile Include="main.cpp" />
     <ClCompile Include="read.cpp" />
     <ClCompile Include="Rect.cpp" />
@@ -96,15 +96,21 @@
     <ClCompile Include="Thermometre.cpp" />
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="Batton.h" />
     <ClInclude Include="CDonne.h" />
+    <ClInclude Include="CObjetGraphique.h" />
     <ClInclude Include="Date.h" />
+    <ClInclude Include="Graph.h" />
+    <ClInclude Include="Image.h" />
     <ClInclude Include="incLibGraph2.h" />
     <ClInclude Include="read.h" />
     <ClInclude Include="Rect.h" />
     <ClInclude Include="Station.h" />
     <ClInclude Include="Text.h" />
     <ClInclude Include="Thermometre.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <Image Include="fond.jpg" />
+    <Image Include="quit.png" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

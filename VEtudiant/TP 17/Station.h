@@ -27,6 +27,7 @@ class CStation
 {
 public:
 	
+	inline static const float maxHeight = 250.f;
 	using sDonne = std::set<pDonne, trierParAnne>;
 
 	//getters
