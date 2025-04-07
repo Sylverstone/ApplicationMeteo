@@ -90,7 +90,7 @@
     <ClCompile Include="Date.cpp" />
     <ClCompile Include="main.cpp" />
     <ClCompile Include="read.cpp" />
-    <ClCompile Include="Rectangle.cpp" />
+    <ClCompile Include="Rect.cpp" />
     <ClCompile Include="Station.cpp" />
     <ClCompile Include="Text.cpp" />
   </ItemGroup>
@@ -100,7 +100,7 @@
     <ClInclude Include="Date.h" />
     <ClInclude Include="incLibGraph2.h" />
     <ClInclude Include="read.h" />
-    <ClInclude Include="Rectangle.h" />
+    <ClInclude Include="Rect.h" />
     <ClInclude Include="Station.h" />
     <ClInclude Include="Text.h" />
   </ItemGroup>
