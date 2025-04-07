@@ -45,14 +45,14 @@ int APIENTRY _tWinMain(HINSTANCE hInstance,
 
         CStation station;
         readCSV("aigoual_Mensuel.csv", station);
-        std::set<std::pair<std::array<int, 2>, float>> data = station.getGroupedData(15);
-
+        std::set<std::pair<std::array<int, 2>, float>> data = station.getGroupedData();
+        
         evt e;
         CSize size = pLibgraph->getSize();
 
         pLibgraph->show(size);
 
-        CText title{ "aigoual_Mensuel",MakeARGB(255,255,0,0),10,size };
+        CText title{"aigoual_Mensuel",MakeARGB(255,255,0,0),10,size };
 
         while (pLibgraph->waitForEvent(e))
         {
@@ -60,7 +60,7 @@ int APIENTRY _tWinMain(HINSTANCE hInstance,
             {
                 case evt_type::evtRefresh:
                     pLibgraph->beginPaint();
-                    title.draw({10,10},true);
+                    title.draw({0,10},true);
                     pLibgraph->endPaint();//Raffraichissement de l'affichage (tout redessiner)
                     break;
 

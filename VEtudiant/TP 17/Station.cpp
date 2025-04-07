@@ -1,7 +1,6 @@
 
 #include "Station.h"
-
-
+#include <iostream>
 float CStation::moyenneTemp() {
 	float moyenne;
 	double sum = 0;
@@ -42,9 +41,18 @@ float CStation::getMax() {
 	return max;
 }
 
-std::set<std::pair<std::array<int, 2>, float>> CStation::getGroupedData(int anneDepart, size_t yearPerData)
+void addDataToGroupedData(groupedData_t& data, std::pair<std::array<int, 2>, float> dataToAdd, int anneeDepart, int annee,float moyenneTemp)
 {
-	std::set<std::pair<std::array<int, 2>, float>> data;
+	std::array<int, 2> arr;
+	arr[0] = anneeDepart;
+	arr[1] = annee;
+	data.insert(std::make_pair(arr, moyenneTemp));
+
+}
+
+groupedData_t CStation::getGroupedData(size_t yearPerData)
+{
+	groupedData_t data;
 	int anneeDepart = 1896;
 	int annee = anneeDepart;
 	int changementAnnee = 0;	
@@ -55,26 +63,29 @@ std::set<std::pair<std::array<int, 2>, float>> CStation::getGroupedData(int anne
 	int nbData = 0;
 
 	sDonne::iterator it = m_sDonnes.begin();
+	
 	for (it; it != m_sDonnes.end(); it++)
 	{
 		if ((*it)->getDate()->getAnnee() != annee)
 		{
 			annee = (*it)->getDate()->getAnnee();
 			changementAnnee++;
-			if (changementAnnee == yearPerData)
+			if (changementAnnee == yearPerData - 1)
 			{
+				addDataToGroupedData(data,dataToAdd, anneeDepart,annee,sumTemp / nbElementInSumTemp);
+				anneeDepart = annee;
 				sumTemp = 0;
 				nbElementInSumTemp = 0;
 				changementAnnee = 0;
-				arr[0] = anneeDepart;
-				arr[1] = annee;
-				anneeDepart = annee;
-				data.insert(std::make_pair(arr, sumTemp / nbElementInSumTemp));		
 			}			
 		}
 		sumTemp += (*it)->getTemp();
 		nbElementInSumTemp++;
 	}
+
+	if (anneeDepart != annee)
+		addDataToGroupedData(data, dataToAdd, anneeDepart, annee, sumTemp / nbElementInSumTemp);
+
 
 	return data;
 }

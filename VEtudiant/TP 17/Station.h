@@ -8,6 +8,7 @@
 #include <array>
 
 using pDonne = std::shared_ptr<CDonne>;
+using groupedData_t = std::set<std::pair<std::array<int, 2>, float>>;
 
 //trié par ordre croissant d'année
 struct trierParAnne
@@ -31,7 +32,7 @@ public:
 	float getMax();
 
 
-	std::set<std::pair<std::array<int, 2>, float>> getGroupedData(int anneeDepart,size_t yearPerData = 10);
+	groupedData_t getGroupedData(size_t yearPerData = 10);
 	//fonctions membres
 	void addDonne(pDonne val) { m_sDonnes.insert(val); }
 	float moyenneTemp();
