@@ -1,9 +1,10 @@
 
 #include "Station.h"
 #include <iostream>
+#include <vector>
 float CStation::moyenneTemp() {
 	float moyenne;
-	double sum = 0;
+	float sum = 0;
 	std::set<pDonne>::iterator it = m_sDonnes.begin();
 
 	for (it; it != m_sDonnes.end(); it++)//on parcours le set
@@ -11,7 +12,7 @@ float CStation::moyenneTemp() {
 		sum += (*it)->getTemp();
 	}
 
-	moyenne = sum / m_sDonnes.size();
+	moyenne = sum / static_cast<float>(m_sDonnes.size());
 	return moyenne;
 }
 
@@ -41,18 +42,14 @@ float CStation::getMax() {
 	return max;
 }
 
-void addDataToGroupedData(groupedData_t& data, std::pair<std::array<int, 2>, float> dataToAdd, int anneeDepart, int annee,float moyenneTemp)
+void addDataToGroupedData(CStation::sDonne& data, int anneeDepart, float moyenneTemp)
 {
-	std::array<int, 2> arr;
-	arr[0] = anneeDepart;
-	arr[1] = annee;
-	data.insert(std::make_pair(arr, moyenneTemp));
-
+	data.insert(std::make_shared<CDonne>(std::make_shared<CDate>(anneeDepart,1), moyenneTemp));
 }
 
-groupedData_t CStation::getGroupedData(size_t yearPerData)
+CStation::sDonne CStation::getGroupedData(size_t yearPerData)
 {
-	groupedData_t data;
+	CStation::sDonne data;
 	int anneeDepart = 1896;
 	int annee = anneeDepart;
 	int changementAnnee = 0;	
@@ -62,30 +59,56 @@ groupedData_t CStation::getGroupedData(size_t yearPerData)
 	float nbElementInSumTemp = 0;
 	int nbData = 0;
 
+	std::vector<int> m;
 	sDonne::iterator it = m_sDonnes.begin();
 	
 	for (it; it != m_sDonnes.end(); it++)
 	{
+		pDonne p = (*it);
+		m.push_back(p->getDate()->getAnnee());
 		if ((*it)->getDate()->getAnnee() != annee)
 		{
 			annee = (*it)->getDate()->getAnnee();
-			changementAnnee++;
+			++changementAnnee;
 			if (changementAnnee == yearPerData - 1)
 			{
-				addDataToGroupedData(data,dataToAdd, anneeDepart,annee,sumTemp / nbElementInSumTemp);
-				anneeDepart = annee;
+				addDataToGroupedData(data, anneeDepart,sumTemp / nbElementInSumTemp);
+				anneeDepart = annee + 1;
 				sumTemp = 0;
 				nbElementInSumTemp = 0;
-				changementAnnee = 0;
-			}			
+				changementAnnee = -1;
+			}		
 		}
 		sumTemp += (*it)->getTemp();
 		nbElementInSumTemp++;
 	}
 
-	if (anneeDepart != annee)
-		addDataToGroupedData(data, dataToAdd, anneeDepart, annee, sumTemp / nbElementInSumTemp);
+	if(annee != anneeDepart)
+		addDataToGroupedData(data, anneeDepart, sumTemp / nbElementInSumTemp);
 
+	std::cout << 1;
+	return data;
+}
+
+CStation::sDonne CStation::getDataDecennie(int anneeCible, size_t yearPerDecade)
+{
+	sDonne data;
+	sDonne::iterator it = lookForData(anneeCible);
+	int changementAnnee = 0;
+	int annee = anneeCible;
+	float sumTemp = 0;
+	int nbElementInSumTemp = 0;
+	for (it; changementAnnee <  yearPerDecade  && it != m_sDonnes.end(); it++)
+	{
+		if ((*it)->getDate()->getAnnee() != annee)
+		{
+			changementAnnee++;
+			data.insert(std::make_shared<CDonne>(std::make_shared<CDate>(annee, 1), sumTemp / nbElementInSumTemp));
+			annee = (*it)->getDate()->getAnnee();
+		}
+		sumTemp += (*it)->getTemp();
+		nbElementInSumTemp++;
+	}
 
 	return data;
 }

@@ -3,9 +3,11 @@
 #include <memory>
 #include <set>
 #include <utility>
+#include <array>
 #include "CDonne.h"
 #include "Date.h"
-#include <array>
+#include <vector>
+#include <iostream>
 
 using pDonne = std::shared_ptr<CDonne>;
 using groupedData_t = std::set<std::pair<std::array<int, 2>, float>>;
@@ -31,8 +33,20 @@ public:
 	sDonne getDonnes() { return m_sDonnes; }
 	float getMax();
 
+	static float getMax(sDonne donne)
+	{
+		float max = (*donne.begin())->getTemp();
+		for (auto it = donne.begin(); it != donne.end(); it++)
+		{
+			if ((*it)->getTemp() > max)
+				max = (*it)->getTemp();
+		}
+		return max;
+	}
 
-	groupedData_t getGroupedData(size_t yearPerData = 10);
+	
+	sDonne getGroupedData(size_t yearPerData = 10);
+	sDonne getDataDecennie(int anneeCible, size_t yearPerData = 10);
 	//fonctions membres
 	void addDonne(pDonne val) { m_sDonnes.insert(val); }
 	float moyenneTemp();
