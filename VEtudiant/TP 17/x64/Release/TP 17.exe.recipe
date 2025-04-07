@@ -1,0 +1,24 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project>
+  <ProjectOutputs>
+    <ProjectOutput>
+      <FullPath>C:\Users\sypelagema\Documents\TP17\TP17\VEtudiant\x64\Release\TP 17.exe</FullPath>
+    </ProjectOutput>
+  </ProjectOutputs>
+  <ContentFiles>
+    <ContentFile>
+      <FullPath>C:\Users\sypelagema\Documents\TP17\TP17\VEtudiant\x64\Release\butterfly-net-left.png</FullPath>
+    </ContentFile>
+    <ContentFile>
+      <FullPath>C:\Users\sypelagema\Documents\TP17\TP17\VEtudiant\x64\Release\butterfly-net-right.png</FullPath>
+    </ContentFile>
+    <ContentFile>
+      <FullPath>C:\Users\sypelagema\Documents\TP17\TP17\VEtudiant\x64\Release\butterfly.png</FullPath>
+    </ContentFile>
+    <ContentFile>
+      <FullPath>C:\Users\sypelagema\Documents\TP17\TP17\VEtudiant\x64\Release\grass.png</FullPath>
+    </ContentFile>
+  </ContentFiles>
+  <SatelliteDlls />
+  <NonRecipeFileRefs />
+</Project>

@@ -1,0 +1,8 @@
+^C:\USERS\SYPELAGEMA\DOCUMENTS\TP17\TP17\VETUDIANT\TP 17\BUTTERFLY-NET-LEFT.PNG
+copy "C:\Users\sypelagema\Documents\TP17\TP17\VEtudiant\TP 17\butterfly-net-left.png" "C:\Users\sypelagema\Documents\TP17\TP17\VEtudiant\x64\Release\butterfly-net-left.png" /Y
+^C:\USERS\SYPELAGEMA\DOCUMENTS\TP17\TP17\VETUDIANT\TP 17\BUTTERFLY-NET-RIGHT.PNG
+copy "C:\Users\sypelagema\Documents\TP17\TP17\VEtudiant\TP 17\butterfly-net-right.png" "C:\Users\sypelagema\Documents\TP17\TP17\VEtudiant\x64\Release\butterfly-net-right.png" /Y
+^C:\USERS\SYPELAGEMA\DOCUMENTS\TP17\TP17\VETUDIANT\TP 17\BUTTERFLY.PNG
+copy "C:\Users\sypelagema\Documents\TP17\TP17\VEtudiant\TP 17\butterfly.png" "C:\Users\sypelagema\Documents\TP17\TP17\VEtudiant\x64\Release\butterfly.png" /Y
+^C:\USERS\SYPELAGEMA\DOCUMENTS\TP17\TP17\VETUDIANT\TP 17\GRASS.PNG
+copy "C:\Users\sypelagema\Documents\TP17\TP17\VEtudiant\TP 17\grass.png" "C:\Users\sypelagema\Documents\TP17\TP17\VEtudiant\x64\Release\grass.png" /Y
