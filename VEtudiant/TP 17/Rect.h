@@ -33,5 +33,5 @@ private:
 	float m_hauteur = 0;
 	std::set<pDonne, trierParAnne> m_sPlage;
 	float m_moyenne;
-	ARGB m_couleur = (255, 0, 0);
+	ARGB m_couleur;
 };

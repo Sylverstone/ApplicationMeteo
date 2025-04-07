@@ -81,6 +81,7 @@ int APIENTRY _tWinMain(HINSTANCE hInstance,
         pLibgraph->show(size);
 
         CText title{"aigoual_Mensuel",MakeARGB(255,255,0,0),10,size };
+        
 
        
         std::shared_ptr<CStation::sDonne> lastData = nullptr;

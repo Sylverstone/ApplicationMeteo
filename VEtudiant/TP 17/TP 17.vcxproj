@@ -93,6 +93,7 @@
     <ClCompile Include="Rect.cpp" />
     <ClCompile Include="Station.cpp" />
     <ClCompile Include="Text.cpp" />
+    <ClCompile Include="Thermometre.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Batton.h" />
@@ -103,6 +104,7 @@
     <ClInclude Include="Rect.h" />
     <ClInclude Include="Station.h" />
     <ClInclude Include="Text.h" />
+    <ClInclude Include="Thermometre.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
