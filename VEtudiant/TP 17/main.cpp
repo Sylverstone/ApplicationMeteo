@@ -9,6 +9,7 @@
 #include <iostream>
 #include "read.h"
 #include "Text.h"
+#include "Station.h"
 
 using namespace LibGraph2;
 
@@ -38,16 +39,19 @@ int APIENTRY _tWinMain(HINSTANCE hInstance,
     _CrtMemCheckpoint(&mem1);
     {
         
-       
         ILibGraph2* pLibgraph = GetLibGraph2();
         //std::vector<std::string> data = readCSV("aigoual_Mensuel.csv");
+
+
+        CStation station;
+        readCSV("aigoual_Mensuel.csv", station);
 
         evt e;
         CSize size = pLibgraph->getSize();
 
         pLibgraph->show(size);
 
-        CText title{ "aigoual_Mensuel",MakeARGB(255,255,0,0),60,size };
+        CText title{ "aigoual_Mensuel",MakeARGB(255,255,0,0),10,size };
 
         while (pLibgraph->waitForEvent(e))
         {

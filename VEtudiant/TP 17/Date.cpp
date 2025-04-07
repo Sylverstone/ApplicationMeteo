@@ -9,7 +9,7 @@ CDate::CDate(std::string strDate)
 		sAnnee += strDate[i];
 
 	for (i; i < strDate.size(); i++)
-		sMois = strDate[i];
+		sMois += strDate[i];
 
 	this->m_Annee = std::stoi(sAnnee);
 	this->m_Mois = std::stoi(sMois);

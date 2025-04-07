@@ -1,15 +1,14 @@
-#include <vector>
 #include <string>
 #include <fstream>
 #include <sstream>
+#include "CDonne.h"
+#include "read.h"
 
-
-std::vector<std::string> readCSV(std::string file)
+void readCSV(std::string file,CStation& station)
 {
 	std::stringstream ss;
 	std::fstream read(file);
 	std::string line;
-	std::vector<std::string> data;
 
 	while (std::getline(read, line))
 	{
@@ -18,10 +17,13 @@ std::vector<std::string> readCSV(std::string file)
 		ss = std::stringstream(line);
 		std::getline(ss, sAnnee, ';');
 		std::getline(ss, sTemp);
+		CDate date(sAnnee);
+		std::shared_ptr<CDate> pDate = std::make_shared<CDate>(date);
+
+		station.addDonne(std::make_shared<CDonne>(pDate, std::stof(sTemp)));
 	}
 
 	ss.clear();
 	read.close();
-	
-	return data;
+		
 }

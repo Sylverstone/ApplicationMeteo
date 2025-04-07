@@ -4,11 +4,23 @@
 #include <set>
 #include "CDonne.h"
 
+using pDonne = std::shared_ptr<CDonne>;
+
+struct trierParAnne
+{
+	bool operator()(pDonne a, pDonne b) const
+	{
+		if (a->getDate()->getAnnee() == b->getDate()->getAnnee())
+			return a < b;
+		return a->getDate()->getAnnee() < b->getDate()->getAnnee();
+	}
+};
+
 class CStation
 {
 public:
-	using pDonne = std::shared_ptr<CDonne>;
-	using sDonne = std::set<pDonne>;
+	
+	using sDonne = std::set<pDonne, trierParAnne>;
 
 	//getters
 	sDonne getDonnes() { return m_sDonnes; }

@@ -1,3 +1,4 @@
 #pragma once
+#include "Station.h"
 
-std::vector<std::string> readCSV(std::string file);
+void readCSV(std::string file,CStation& station);
