@@ -45,6 +45,7 @@ int APIENTRY _tWinMain(HINSTANCE hInstance,
 
         CStation station;
         readCSV("aigoual_Mensuel.csv", station);
+        std::set<std::pair<std::array<int, 2>, float>> data = station.getGroupedData(15);
 
         evt e;
         CSize size = pLibgraph->getSize();

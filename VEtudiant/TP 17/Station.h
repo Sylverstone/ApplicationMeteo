@@ -2,10 +2,14 @@
 
 #include <memory>
 #include <set>
+#include <utility>
 #include "CDonne.h"
+#include "Date.h"
+#include <array>
 
 using pDonne = std::shared_ptr<CDonne>;
 
+//trié par ordre croissant d'année
 struct trierParAnne
 {
 	bool operator()(pDonne a, pDonne b) const
@@ -26,9 +30,12 @@ public:
 	sDonne getDonnes() { return m_sDonnes; }
 	float getMax();
 
+
+	std::set<std::pair<std::array<int, 2>, float>> getGroupedData(int anneeDepart,size_t yearPerData = 10);
 	//fonctions membres
 	void addDonne(pDonne val) { m_sDonnes.insert(val); }
 	float moyenneTemp();
+	sDonne::iterator lookForData(int anneeDepart);
 
 private:
 	sDonne m_sDonnes;
