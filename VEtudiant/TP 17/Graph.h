@@ -1,12 +1,13 @@
 #pragma once
 
 #include "CObjetGraphique.h"
-#include "Rect.h"
+#include "CBaton.h"
 #include <memory>
 #include "Station.h"
 #include <string>
 #include "Text.h"
 
+//Enumeration utilisé pour savoir dans quel stade ce trouve le graphique
 enum LegendGraphique
 {
 	decennie,
@@ -16,12 +17,13 @@ enum LegendGraphique
 
 class CGraph : public CObjetGraphique
 {
+	using m_vCBatton_t = std::vector<std::shared_ptr<CBatton>>;
+	using pLastData_t = std::shared_ptr<CStation::sDonne>;
+
 	float spaceBetweenElement = 52.f;
 	size_t nbYearInGroups;
 	std::shared_ptr<CStation> m_station;
 
-	using m_vCBatton_t = std::vector<std::shared_ptr<CBatton>>;
-	using pLastData_t = std::shared_ptr<CStation::sDonne>;
 	//Vecteur de pointeur vers CRect
 	m_vCBatton_t m_vPRect;
 	LegendGraphique legend = decennie;
@@ -32,30 +34,27 @@ class CGraph : public CObjetGraphique
 
 public :
 
-	void setMoveGraph(bool nMoveGraph) { moveGraph = nMoveGraph; }
-	bool getMoveGraph() const { return moveGraph; }
-
 	CGraph(const CStation::sDonne& setPDonne, size_t nbYearPerGroups, const CStation& station, float x = 0, float y = 0);
 
-	void calculm_vPrect(CStation::sDonne newData, std::shared_ptr<CStation> station, bool canZoom = true, bool inConstructor = false);
-	
-	void setNbYearInGroups(size_t nNb)
-	{
-		nbYearInGroups = nNb;
-		data = m_station->getGroupedData(nbYearInGroups);
-		calculm_vPrect(data, m_station, true);
-	}
-
+	//GETTERS
+	CStation::sDonne getSDonne() const { return data; }
+	m_vCBatton_t getvBatton() const { return m_vPRect; }
+	bool getMoveGraph() const { return moveGraph; }
+	std::shared_ptr<CStation> getStation() const { return m_station; }
 	size_t& getNbYearInGroups() { return nbYearInGroups; }
-
-	void CalculSize() {
-		m_fWidth = (20.f + spaceBetweenElement) * (static_cast<float>(m_vPRect.size() - 1));
-	};
-
-	void interact(float x, float y);
-
 	pLastData_t getLastData() const { return pLastData; }
 
+	//SETTERS
+	void setMoveGraph(bool nMoveGraph) { moveGraph = nMoveGraph; }
+	void setNbYearInGroups(size_t nNb);
+	void setLegend(LegendGraphique nLegend){ legend = nLegend;}
+	void setLastData(CStation::sDonne data) { pLastData = std::make_shared<CStation::sDonne>(data); }
+
+	void calculm_vPrect(CStation::sDonne newData);
+	void CalculSize() {
+		m_fWidth = (CBatton::m_fWidth + spaceBetweenElement) * (static_cast<float>(m_vPRect.size() - 2));
+	};
+	void interact(float x, float y);
 	void clear(){ m_vPRect = {}; }
 
 	void updateLegend()
@@ -64,17 +63,8 @@ public :
 			legend = LegendGraphique((int)legend + 1);
 	}
 
-	void GoBackData()
-	{
-		if (pLastData != nullptr)//si oui alors on reviens en arrière
-		{
-			calculm_vPrect(*pLastData, m_station, true);
-			getLastData() = nullptr;
-		}
-	}
-	
+	void GoBackData();
 	void draw() const;
-	CStation::sDonne getSDonne() const { return data; }
-	m_vCBatton_t getvBatton() const { return m_vPRect; }
+
 };
 

@@ -85,12 +85,12 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClCompile Include="CDonne.cpp" />
+    <ClCompile Include="CObjetGraphique.cpp" />
     <ClCompile Include="Date.cpp" />
     <ClCompile Include="Graph.cpp" />
     <ClCompile Include="main.cpp" />
     <ClCompile Include="read.cpp" />
-    <ClCompile Include="Rect.cpp" />
+    <ClCompile Include="CBaton.cpp" />
     <ClCompile Include="Station.cpp" />
     <ClCompile Include="Text.cpp" />
     <ClCompile Include="Thermometre.cpp" />
@@ -103,7 +103,7 @@
     <ClInclude Include="Image.h" />
     <ClInclude Include="incLibGraph2.h" />
     <ClInclude Include="read.h" />
-    <ClInclude Include="Rect.h" />
+    <ClInclude Include="CBaton.h" />
     <ClInclude Include="Station.h" />
     <ClInclude Include="Text.h" />
     <ClInclude Include="Thermometre.h" />

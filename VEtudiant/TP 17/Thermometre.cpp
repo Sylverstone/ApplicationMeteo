@@ -5,7 +5,7 @@
 #include <iomanip>
 #include "Text.h"
 
-CThermometre::CThermometre(float tempMoy, float tempMax, float x, float y)  {
+CThermometre::CThermometre(float tempMoy, float tempMax, float x, float y,std::string title) {
 	m_tempMoy = tempMoy;
 	this->m_fWidth = 150.f;
 	this->m_fHeight = 250.f;
@@ -13,6 +13,7 @@ CThermometre::CThermometre(float tempMoy, float tempMax, float x, float y)  {
 	this->m_y = y;
 	priorite = 5;
 	setTempMax(tempMax);
+	m_TTitre = title;
 }
 
 void CThermometre::draw() const {
@@ -46,7 +47,8 @@ void CThermometre::draw() const {
 	//Afficher la température en haut du batton
 	std::string text = ss.str();
 	CText temperatureText(text, MakeARGB(255, 0, 0, 0), 20, CSize{ 0,0 });
-	
 	temperatureText.draw({ 0, Cercle.m_ptTopLeft.m_fY + 20.f},true, 50.0f, Jauge.m_ptTopLeft.m_fX);
+	m_TTitre.draw({ 0,rectExterieur.m_ptTopLeft.m_fY + rectExterieur.m_szSize.m_fHeight }, true, m_fWidth, rectExterieur.m_ptTopLeft.m_fX);
+
 	
 }

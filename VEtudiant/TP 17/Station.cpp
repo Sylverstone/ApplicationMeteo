@@ -3,7 +3,7 @@
 #include <iostream>
 #include <vector>
 
-float CStation::moyenneTemp() {
+float CStation::moyenneTemp() const{
 	float moyenne;
 	float sum = 0;
 	std::set<pDonne>::iterator it = m_sDonnes.begin();
@@ -17,20 +17,49 @@ float CStation::moyenneTemp() {
 	return moyenne;
 }
 
-CStation::sDonne::iterator CStation::lookForData(int anneeDepart)
+pDonne CStation::lookForData(int anneeDepart) const
 {
 	for (auto it = m_sDonnes.begin(); it != m_sDonnes.end(); it++)
-	{
 		if ((*it)->getDate()->getAnnee() == anneeDepart)
-		{
-			return it;
-		}
+			return *it;		
+	return nullptr;
+}
+
+float CStation::getMax(const sDonne& donne)
+{
+	float max = (*donne.begin())->getTemp();
+	for (auto it = donne.begin(); it != donne.end(); it++)
+	{
+		if ((*it)->getTemp() > max)
+			max = (*it)->getTemp();
 	}
-	return m_sDonnes.end();
+	return max;	
+}
+
+float CStation::getMoyenne(const sDonne& donne)
+{
+	float somme = 0;
+	for (auto it = donne.begin(); it != donne.end(); it++)
+	{
+		somme += (*it)->getTemp();
+	}
+	return somme / donne.size();
+
+}
+
+float CStation::getAvgGBWarming(const sDonne& donne)
+{
+	float sommeGB = 0;
+	for (auto it = ++donne.begin(); it != donne.end(); it++)
+	{
+		sommeGB += (*it)->getTemp() - (*(--it))->getTemp();
+		it++;
+	}
+	return sommeGB / (donne.size() - 1);
 }
 
 
-float CStation::getMax() {
+float CStation::getMax() const {
 	float max = -FLT_MAX;//valeur minimum des floats
 	std::set<pDonne>::iterator it = m_sDonnes.begin();
 
@@ -48,7 +77,7 @@ void addDataToGroupedData(CStation::sDonne& data, int anneeDepart, float moyenne
 	data.insert(std::make_shared<CDonne>(std::make_shared<CDate>(anneeDepart,1), moyenneTemp));
 }
 
-CStation::sDonne CStation::getGroupedData(size_t yearPerData)
+CStation::sDonne CStation::getGroupedData(size_t yearPerData) const
 {
 	CStation::sDonne data;
 	int anneeDepart = 1896;
@@ -84,10 +113,11 @@ CStation::sDonne CStation::getGroupedData(size_t yearPerData)
 	return data;
 }
 
-CStation::sDonne CStation::getDataDecennie(int anneeCible, size_t yearPerDecade)
+CStation::sDonne CStation::getDataDecennie(int anneeCible, size_t yearPerDecade) const
 {
 	sDonne data;
-	sDonne::iterator it = lookForData(anneeCible);
+	
+	sDonne::iterator it = m_sDonnes.find(lookForData(anneeCible));
 	int changementAnnee = 0;
 	int annee = anneeCible;
 	float sumTemp = 0;
@@ -108,18 +138,18 @@ CStation::sDonne CStation::getDataDecennie(int anneeCible, size_t yearPerDecade)
 	return data;
 }
 
-CStation::sDonne CStation::getDataAnne(int anneeCible)
+CStation::sDonne CStation::getDataAnne(int anneeCible) const
 {
 	sDonne data;
-	sDonne::iterator it = lookForData(anneeCible);
+	sDonne::iterator it = m_sDonnes.find(lookForData(anneeCible));
 	if ((*it)->getDate()->getMois() != 1)
 		std::cout << "first month is not 1\nYear : " << (*it)->getDate()->getAnnee() << "\n";
 	int annee = anneeCible;
 	while (annee == anneeCible && it != m_sDonnes.end())
 	{
-		data.insert(std::make_shared<CDonne>(std::make_shared<CDate>(annee, (*it)->getDate()->getMois()),(*it)->getTemp()));
-		it++;
+		data.insert(std::make_shared<CDonne>(std::make_shared<CDate>(annee, (*it)->getDate()->getMois()),(*it)->getTemp()));		
 		annee = (*it)->getDate()->getAnnee();
+		it++;
 	}
 
 	return data;

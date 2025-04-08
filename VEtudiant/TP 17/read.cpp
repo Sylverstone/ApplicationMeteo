@@ -19,7 +19,6 @@ void readCSV(std::string file,CStation& station)
 		std::getline(ss, sTemp);
 		CDate date(sAnnee);
 		std::shared_ptr<CDate> pDate = std::make_shared<CDate>(date);
-
 		station.addDonne(std::make_shared<CDonne>(pDate, std::stof(sTemp)));
 		ss.clear();
 	}

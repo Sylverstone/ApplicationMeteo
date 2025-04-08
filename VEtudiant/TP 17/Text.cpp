@@ -10,7 +10,6 @@ void CText::draw(const std::array<float, 2>& pos, bool centered, float widthForC
 	pLibgraph->getStringDimension(m_text, position, rect);
 	if (centered && m_screenWidth != 0 && m_screenHeight != 0 && widthForCenter == 0)
 	{
-
 		position.m_fX = m_screenWidth / 2.f - rect.m_szSize.m_fWidth / 2.f;
 	}
 	else if (centered)

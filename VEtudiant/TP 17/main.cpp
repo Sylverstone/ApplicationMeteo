@@ -12,7 +12,7 @@
 #include "read.h"
 #include "Text.h"
 #include "Station.h"
-#include "Rect.h"
+#include "CBaton.h"
 #include "Graph.h"
 #include "Image.h"
 #include "Thermometre.h"
@@ -42,8 +42,12 @@ struct trieParPriorite
 void showHelp()
 {
     ILibGraph2* pLibgraph = GetLibGraph2Exp();
-    pLibgraph->guiMessageBox("INFORMATION", "Bienvenue,\n\nLe graphique que vous allez voir est intéractif.\nPour l'instant le graphique se base sur des groupes de 10 ans (soit des décennies) mais vous pouvez changer ce chiffre en appuyant sur P\n\nBon chance.")
-        ;
+    pLibgraph->guiMessageBox("INFORMATION", "Bienvenu dans notre application\n\n"
+                                            "'CTRL+Z' pour revenir en arrière\n"
+                                            "'P' pour changer l'amplitude des données\n"
+                                            "Click sur un batton pour avoir les détails sur la décennie\n"
+                                            "'R' pour analyser une année précise\n\n"
+                                            "Bon chance");
 }
 
 void changeAmplitudeOfDecades(std::shared_ptr<CGraph> graph)
@@ -57,6 +61,28 @@ void changeAmplitudeOfDecades(std::shared_ptr<CGraph> graph)
             graph->setNbYearInGroups(a);
             pLibgraph->askForRefresh();
         }            
+}
+
+//Recuper une année a analysé
+void getDate(std::shared_ptr<CGraph> graph)
+{
+    ILibGraph2* pLibgraph = GetLibGraph2Exp();
+    int annee = 0;
+    std::shared_ptr<CStation> station = graph->getStation();
+    if (pLibgraph->guiGetValue(annee, "Saisie", "Entrez l'année que vous voulez analyser"))
+    {
+        pDonne infoDonne = station->lookForData(annee);
+        if (infoDonne != nullptr)
+        {
+            graph->GoBackData();
+            CStation::sDonne newData = station->getDataAnne(annee);
+            CStation::sDonne data = station->getGroupedData(graph->getNbYearInGroups());
+            graph->setLastData(data);
+            graph->setLegend(LegendGraphique::mois);
+            graph->calculm_vPrect(newData);
+            pLibgraph->askForRefresh();
+        }
+    }
 }
 
 int APIENTRY _tWinMain(HINSTANCE hInstance,
@@ -87,15 +113,18 @@ int APIENTRY _tWinMain(HINSTANCE hInstance,
         evt e;
         CSize size = pLibgraph->getSize();
 
-        std::shared_ptr<CGraph> graph = std::make_shared<CGraph>( data,nbYearInGroups,station,100,200 );
+        std::shared_ptr<CGraph> graph = std::make_shared<CGraph>( data,nbYearInGroups,station,40,200 );
 
-        float max = CStation::getMax(graph->getSDonne());
-
-        std::shared_ptr<CThermometre> Thermometre = std::make_shared<CThermometre>(CStation::getMoyenne(graph->getSDonne()), CStation::getMax(graph->getSDonne()),1250.f,200.f);
+        float avgGbWarming = CStation::getAvgGBWarming(graph->getSDonne());
+        //Thermometre pour la température moyenne
+        std::shared_ptr<CThermometre> Thermometre = std::make_shared<CThermometre>(CStation::getMoyenne(graph->getSDonne()), CStation::getMax(graph->getSDonne()),1200.f,100.f,"Moyenne Temp");
+        //Thermometre pour les réchauffements moyen
+        std::shared_ptr<CThermometre> Thermometre2 = std::make_shared<CThermometre>(CStation::getAvgGBWarming(graph->getSDonne()), 0.5, 1000.f, 100.f, "Moyenne réchauffements temp");
 
         CImageQuit imageQuit{"quit.png",size.m_fWidth - 60,10,50,50};
+        //Contient les composents de l'application, pour les dessiner et intéragir avec eux plus facilement grâce au polymorphisme
         std::set<std::shared_ptr<CObjetGraphique>, trieParPriorite> AppComponents = { graph,
-            std::make_shared<CImageQuit>(imageQuit), Thermometre};
+            std::make_shared<CImageQuit>(imageQuit), Thermometre,Thermometre2 };
 
         pLibgraph->show(size);
 
@@ -108,9 +137,11 @@ int APIENTRY _tWinMain(HINSTANCE hInstance,
         bool mouseDown = false;
         bool MoveGraph = false;
         const std::string helpConsigne =
-            "CTRL+Z pour revenir en arrière\n"
-            "P pour changer l'amplitude des données\n"
-            "Click sur un batton pour avoir les détails sur la décennie";
+            "'CTRL+Z' pour revenir en arrière\n"
+            "'P' pour changer l'amplitude des données\n"
+            "Click sur un batton pour avoir les détails sur la décennie\n"
+            "'R' pour analyser une année précise";
+
         CText textConsigne(helpConsigne, MakeARGB(255, 255, 255, 255), 15, CSize{ 0,0 });
         CText ctrlSee("", MakeARGB(255, 0, 0, 0), 10, CSize{0,0});
         CText mouseDownSee = ctrlSee;
@@ -119,12 +150,13 @@ int APIENTRY _tWinMain(HINSTANCE hInstance,
         {
             Thermometre->setTempMax(CStation::getMax(graph->getSDonne()));
             Thermometre->setTempMoy(CStation::getMoyenne(graph->getSDonne()));
+            Thermometre2->setTempMoy(CStation::getAvgGBWarming(graph->getSDonne()));
             switch (e.type) //En fonction du type du dernier événement
             {
                 case evt_type::evtRefresh:
                     pLibgraph->beginPaint();                   
                     pLibgraph->drawBitmap("fond.jpg", CPoint{0,0},CPoint{},2,0);
-                    //cursor
+                    //cursor qui suit la souris
                     pLibgraph->drawEllipse(CRectangle{ CPoint{rondX,rondY}, CSize{20,20} });
                     //SET le text
                     ctrlSee = ctrlActive == true ? "CTRL : TRUE" : "CTRL : FALSE";
@@ -136,13 +168,10 @@ int APIENTRY _tWinMain(HINSTANCE hInstance,
                     ctrlSee.draw({ 10,10 });
                     for (std::shared_ptr component : AppComponents)
                     {
-                        //pLibgraph->drawRectangle(component->getRect());
                         component->draw();               
                     }                    
                     title.draw({ 0,10 }, true);
                     textConsigne.draw({ graph->X(),graph->bottom() + 100});
-                    //Thermo.afficher();
-
                     pLibgraph->endPaint();//Raffraichissement de l'affichage (tout redessiner)
                     pLibgraph->askForRefresh();
                     break;                
@@ -158,14 +187,12 @@ int APIENTRY _tWinMain(HINSTANCE hInstance,
                         //CTRL+Z pour reculer dans le graph
                         if (ctrlActive)
                         {
-                            for (std::shared_ptr<CObjetGraphique> components : AppComponents)
-                            {
-                                std::shared_ptr<CGraph> tgraph = std::dynamic_pointer_cast<CGraph>(components);
-                                //verifier qu'on a atteint le graph
-                                if (tgraph != nullptr)
-                                   tgraph->GoBackData();                                
-                            }
+                            graph->GoBackData();
                         }
+                        break;
+
+                    case 'R':
+                        getDate(graph);
                         break;
 
                     //Echap
@@ -185,7 +212,8 @@ int APIENTRY _tWinMain(HINSTANCE hInstance,
                     break;
 
                 case evt_type::evtKeyUp:
-                    ctrlActive = false;
+                    if(e.vkKeyCode == 162)
+                        ctrlActive = false;
                     break;
 
                 case evt_type::evtMouseDown:
@@ -204,26 +232,21 @@ int APIENTRY _tWinMain(HINSTANCE hInstance,
                     graph->setMoveGraph(false);
                     mouseDown = false;
 
-                case evt_type::evtMouseMove:
-                    if (highClock::now() - start >= std::chrono::milliseconds(1))
+                case evt_type::evtMouseMove:                  
+                    start = highClock::now();
+                    rondX = static_cast<float>(e.x);
+                    rondY = static_cast<float>(e.y);
+                    if (mouseDown && graph->getMoveGraph())
                     {
-                        start = highClock::now();
-                        rondX = static_cast<float>(e.x);
-                        rondY = static_cast<float>(e.y);
-                        if (mouseDown && graph->getMoveGraph())
-                        {
-                            graph->setX(rondX); 
-                            graph->setY(rondY);
-                        }                                                    
-                    }
+                        graph->setX(rondX); 
+                        graph->setY(rondY);
+                    }                                                 
                     break;
 
                 default:
                     break;
             }
-           
-            
-            
+
         }
         
         ReleaseLibGraph2();

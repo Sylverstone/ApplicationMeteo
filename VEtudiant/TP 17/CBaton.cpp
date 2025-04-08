@@ -1,8 +1,8 @@
-#include "Rect.h"
+#include "CBaton.h"
 #include <cmath>
 
 
-CBatton::CBatton(ARGB couleur, float temp, float tempMax, std::set<pDonne, trierParAnne> plage, float moyenne, float x, float y,int anneeDepart) {
+CBatton::CBatton(ARGB couleur, float temp, float tempMax, std::set<pDonne, trierParAnne> plage, float moyenne, float x, float y,int anneeDepart,int mois) {
 	
 	m_hauteur = (temp * CStation::maxHeight) / tempMax;
 	m_couleur = MakeARGB(255,std::fabs((m_hauteur * 200 / CStation::maxHeight)),0,0);
@@ -10,6 +10,7 @@ CBatton::CBatton(ARGB couleur, float temp, float tempMax, std::set<pDonne, trier
 	m_sPlage = plage;
 	this->x = x;
 	this->y = y;
+	m_imois = mois;
 	m_ianneeDepart = anneeDepart;
 }
 

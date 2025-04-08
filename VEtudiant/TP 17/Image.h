@@ -16,7 +16,6 @@ public:
     {
         m_x = x; m_y = y; m_fWidth = Width; m_fHeight = Height;
     }
-
 };
 
 /*

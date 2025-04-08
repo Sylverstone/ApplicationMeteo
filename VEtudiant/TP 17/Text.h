@@ -33,7 +33,5 @@ public:
 	{
 		textColor = nARG;
 	}
-
-
 };
 
