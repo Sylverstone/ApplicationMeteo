@@ -10,8 +10,8 @@ public:
 	CThermometre(float tempMoy, float tempMax);
 	
 	//getters
-	float getMoy() { return m_tempMoy; }
-	float getHauteur() { return m_hauteurJauge; }
+	float getMoy() const { return m_tempMoy; }
+	float getHauteur() const { return m_hauteurJauge; }
 
 	void afficher();
 private:
