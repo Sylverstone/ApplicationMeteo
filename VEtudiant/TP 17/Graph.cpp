@@ -39,14 +39,18 @@ void CGraph::calculm_vPrect(CStation::sDonne newData, std::shared_ptr<CStation> 
 
 void CGraph::interact(float x, float y)
 {
+	bool collidedBatton = false;
 	for (std::shared_ptr<CBatton> batton : this->getData())
 	{
 		this->getLastData() = std::make_shared<CStation::sDonne>(data);
 		if (batton->collision(CRectangle{ CPoint{x,y},CSize{10,10} }) && batton->getPlage().size() != 0)
 		{
+			collidedBatton = true;
 			this->calculm_vPrect(batton->getPlage(), m_station, false);
 		}
 	}
+	if (!collidedBatton)
+		moveGraph = true;
 }
 
 void CGraph::draw() const
@@ -70,7 +74,7 @@ void CGraph::draw() const
 	std::string text = "Années";
 	if (legend == decennie)
 	{
-		text = "décennies";
+		text = "Décennies";
 	}
 		
 	const ARGB blanc = MakeARGB(255, 255, 255, 255);

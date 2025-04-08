@@ -41,5 +41,12 @@ public:
 			m_y + m_fHeight > rect.m_ptTopLeft.m_fY;
 	}
 
+	float X() const { return m_x; }
+	float Y() const { return m_y; }
+	float Width() const { return m_fWidth; }
+	float Height() const { return m_fHeight; }
+	
+		
+	
 };
 

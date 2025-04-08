@@ -49,8 +49,13 @@ void changeAmplitudeOfDecades(std::shared_ptr<CGraph> graph)
 {
     ILibGraph2* pLibgraph = GetLibGraph2Exp();
     int a = 0;
-    pLibgraph->guiGetValue(a, "Saisie", "Entrez l'amplitude"); 
-    graph->setNbYearInGroups(a);
+    if(pLibgraph->guiGetValue(a, "Saisie", "Entrez l'amplitude"))
+        if (a >= 7 && a <= 20)
+        {
+            graph->setNbYearInGroups(a);
+            pLibgraph->askForRefresh();
+        }
+            
 }
 
 int APIENTRY _tWinMain(HINSTANCE hInstance,
@@ -95,28 +100,41 @@ int APIENTRY _tWinMain(HINSTANCE hInstance,
         float rondX = 0;
         float rondY = 0;
         bool ctrlActive = false;
+        bool mouseDown = false;
+        bool MoveGraph = false;
+        const std::string helpConsigne =
+            "CTRL+Z pour revenir en arrière\n"
+            "P pour changer l'amplitude des données\n"
+            "Click sur un batton pour avoir les détails sur la décennie";
+        CText textConsigne(helpConsigne, MakeARGB(255, 255, 255, 255), 15, CSize{ 0,0 });
         CText ctrlSee("", MakeARGB(255, 0, 0, 0), 10, CSize{0,0});
-
+        CText mouseDownSee = ctrlSee;
+        int i = 0;
         while (pLibgraph->waitForEvent(e))
         {
+            i++;
             switch (e.type) //En fonction du type du dernier événement
             {
                 case evt_type::evtRefresh:
-                    pLibgraph->beginPaint();
-                    
+                    pLibgraph->beginPaint();                   
                     pLibgraph->drawBitmap("fond.jpg", CPoint{0,0},CPoint{},2,0);
+                    //cursor
+                    pLibgraph->drawEllipse(CRectangle{ CPoint{rondX,rondY}, CSize{20,20} });
                     //SET le text
                     ctrlSee = ctrlActive == true ? "CTRL : TRUE" : "CTRL : FALSE";
                     //SET la couleur
                     ctrlSee = ctrlActive == true ? MakeARGB(255, 0, 255, 0) : MakeARGB(255, 255, 0, 0);
+                    mouseDownSee = mouseDown == true ? "MOUSE DOWN" : "MOUSE UP";
+                    mouseDownSee = mouseDown == true ? MakeARGB(255, 0, 255, 0) : MakeARGB(255, 255, 0, 0);
+                    mouseDownSee.draw({ 10,30 });
                     ctrlSee.draw({ 10,10 });
                     for (std::shared_ptr component : AppComponents)
                     {
                         //pLibgraph->drawRectangle(component->getRect());
                         component->draw();               
-                    }
-                    /*pLibgraph->drawEllipse(CRectangle{CPoint{rondX,rondY}, CSize{20,20}});*/
+                    }                    
                     title.draw({ 0,10 }, true);
+                    textConsigne.draw({ graph->X(),graph->bottom() + 100});
                     pLibgraph->endPaint();//Raffraichissement de l'affichage (tout redessiner)
                     pLibgraph->askForRefresh();
                     break;                
@@ -169,24 +187,38 @@ int APIENTRY _tWinMain(HINSTANCE hInstance,
                     break;
 
                 case evt_type::evtMouseDown:
+                    mouseDown = true;
                     //Verifier la collisions avec tout les composents graphiques
                     for (std::shared_ptr component : AppComponents)
                     {
                         float x = static_cast<float>(e.x);
                         float y = static_cast<float>(e.y);
-                        if (component->collide(CRectangle{ CPoint{x,y},CSize{10,10} }))
-                        {
-                            component->interact(x,y);
-                        }
+                        if (component->collide(CRectangle{ CPoint{x,y},CSize{10,10} }))                        
+                            component->interact(x,y);                        
                     }                   
                     break;
 
+                case evt_type::evtMouseUp:
+                    graph->setMoveGraph(false);
+                    mouseDown = false;
+
                 case evt_type::evtMouseMove:
+                    if (highClock::now() - start >= std::chrono::milliseconds(1))
+                    {
+                        start = highClock::now();
+                        rondX = static_cast<float>(e.x);
+                        rondY = static_cast<float>(e.y);
+                        if (mouseDown && graph->getMoveGraph())
+                            graph->setX(rondX); graph->setY(rondY);                        
+                        
+                    }
                     break;
 
                 default:
                     break;
             }
+           
+            
             
         }
         

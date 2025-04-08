@@ -19,7 +19,7 @@ D:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.36.3253
           [
               _Ty=int
           ]
-C:\Users\sylvi\OneDrive - Université Clermont Auvergne\CPP\SAE.2.01\sae2.01\VEtudiant\TP 17\main.cpp(84,47): message : voir la référence à l'instanciation de la fonction modèle 'std::shared_ptr<CGraph> std::make_shared<CGraph,CStation::sDonne&,size_t&,CStation&,int,int>(CStation::sDonne &,size_t &,CStation &,int &&,int &&)' en cours de compilation
+C:\Users\sylvi\OneDrive - Université Clermont Auvergne\CPP\SAE.2.01\sae2.01\VEtudiant\TP 17\main.cpp(89,47): message : voir la référence à l'instanciation de la fonction modèle 'std::shared_ptr<CGraph> std::make_shared<CGraph,CStation::sDonne&,size_t&,CStation&,int,int>(CStation::sDonne &,size_t &,CStation &,int &&,int &&)' en cours de compilation
 D:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.36.32532\include\xutility(265,77): warning C4244: 'argument' : conversion de '_Ty' en 'float', perte possible de données
           with
           [

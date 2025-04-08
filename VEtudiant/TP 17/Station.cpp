@@ -54,19 +54,13 @@ CStation::sDonne CStation::getGroupedData(size_t yearPerData)
 	int anneeDepart = 1896;
 	int annee = anneeDepart;
 	int changementAnnee = 0;	
-	std::array<int, 2> arr;
-	std::pair<std::array<int, 2>, float> dataToAdd = std::make_pair(arr, 0.f);
 	float sumTemp = 0;
 	float nbElementInSumTemp = 0;
 	int nbData = 0;
-
-	std::vector<int> m;
 	sDonne::iterator it = m_sDonnes.begin();
 	
 	for (it; it != m_sDonnes.end(); it++)
 	{
-		pDonne p = (*it);
-		m.push_back(p->getDate()->getAnnee());
 		if ((*it)->getDate()->getAnnee() != annee)
 		{
 			annee = (*it)->getDate()->getAnnee();
