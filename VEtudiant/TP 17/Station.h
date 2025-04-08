@@ -18,7 +18,11 @@ struct trierParAnne
 	bool operator()(pDonne a, pDonne b) const
 	{
 		if (a->getDate()->getAnnee() == b->getDate()->getAnnee())
-			return a < b;
+		{
+			if (a->getDate()->getMois() == b->getDate()->getMois())
+				return a < b;
+			return a->getDate()->getMois() < b->getDate()->getMois();
+		}
 		return a->getDate()->getAnnee() < b->getDate()->getAnnee();
 	}
 };
@@ -55,8 +59,12 @@ public:
 		return somme / donne.size();
 	}
 	
+	//regrouper les données par groupe. Ex : groupe de 10ans, 14ans, 8ans
 	sDonne getGroupedData(size_t yearPerData = 10);
+	//Recuperer les données détails d'un groupe. Par exemple une décennie de 1900 à 1910 affichera les années de 1900 à 1910
 	sDonne getDataDecennie(int anneeCible, size_t yearPerData = 10);
+	//Récuperer les données détailler sur les années
+	sDonne getDataAnne(int anneeCible);
 	//fonctions membres
 	void addDonne(pDonne val) { m_sDonnes.insert(val); }
 	float moyenneTemp();

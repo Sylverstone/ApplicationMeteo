@@ -10,7 +10,8 @@
 enum LegendGraphique
 {
 	decennie,
-	annee
+	annee,
+	mois
 };
 
 class CGraph : public CObjetGraphique
@@ -25,9 +26,9 @@ class CGraph : public CObjetGraphique
 	m_vCBatton_t m_vPRect;
 	LegendGraphique legend = decennie;
 	CStation::sDonne data = {};
+	//Représente la donnée du graphique a l'état initial
 	pLastData_t pLastData = nullptr;
 	bool moveGraph = false;
-
 
 public :
 
@@ -36,7 +37,7 @@ public :
 
 	CGraph(const CStation::sDonne& setPDonne, size_t nbYearPerGroups, const CStation& station, float x = 0, float y = 0);
 
-	void calculm_vPrect(CStation::sDonne newData, std::shared_ptr<CStation> station, bool canZoom = true);
+	void calculm_vPrect(CStation::sDonne newData, std::shared_ptr<CStation> station, bool canZoom = true, bool inConstructor = false);
 	
 	void setNbYearInGroups(size_t nNb)
 	{
@@ -55,9 +56,12 @@ public :
 
 	pLastData_t getLastData() const { return pLastData; }
 
-	void clear()
+	void clear(){ m_vPRect = {}; }
+
+	void updateLegend()
 	{
-		m_vPRect = {};
+		if (legend != mois)
+			legend = LegendGraphique((int)legend + 1);
 	}
 
 	void GoBackData()

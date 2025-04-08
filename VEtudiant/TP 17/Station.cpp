@@ -107,3 +107,21 @@ CStation::sDonne CStation::getDataDecennie(int anneeCible, size_t yearPerDecade)
 		data.insert(std::make_shared<CDonne>(std::make_shared<CDate>(annee, 1), sumTemp / nbElementInSumTemp));
 	return data;
 }
+
+CStation::sDonne CStation::getDataAnne(int anneeCible)
+{
+	sDonne data;
+	sDonne::iterator it = lookForData(anneeCible);
+	if ((*it)->getDate()->getMois() != 1)
+		std::cout << "first month is not 1\nYear : " << (*it)->getDate()->getAnnee() << "\n";
+	int annee = anneeCible;
+	while (annee == anneeCible && it != m_sDonnes.end())
+	{
+		data.insert(std::make_shared<CDonne>(std::make_shared<CDate>(annee, (*it)->getDate()->getMois()),(*it)->getTemp()));
+		it++;
+		annee = (*it)->getDate()->getAnnee();
+	}
+
+	return data;
+}
+
