@@ -5,14 +5,23 @@
 #include <iomanip>
 #include "Text.h"
 
-CThermometre::CThermometre(float tempMoy, float tempMax) {
+CThermometre::CThermometre(float tempMoy, float tempMax, float x, float y)  {
 	m_tempMoy = tempMoy;
-	m_hauteurJauge = (tempMoy * 130) / tempMax;//hauteur max de 130
+	this->m_fWidth = 150.f;
+	this->m_fHeight = 250.f;
+	this->m_x = x;
+	this->m_y = y;
+	priorite = 5;
+	setTempMax(tempMax);
 }
 
-void CThermometre::afficher() {
-	ILibGraph2* pLibgraph = GetLibGraph2();
-	
+void CThermometre::draw() const {
+	ILibGraph2* pLibgraph = GetLibGraph2();	
+
+	CRectangle rectExterieur{ CPoint{ m_x,m_y }, CSize{ m_fWidth, m_fHeight } };//en gris
+	CRectangle rectInterieur{ CPoint{ m_x + 50.f,m_y + 50.f }, CSize{ 50.f,150.f } };//en blanc
+	CRectangle Jauge{ CPoint{ m_x + 50.f, m_y + 180.f - m_hauteurJauge }, CSize{ 50.f, m_hauteurJauge } };//en rouge
+	CRectangle Cercle{ CPoint{ m_x + 40.f, m_y + 170.f}, CSize{ 70.f,70.f } };//en rouge
 
 	pLibgraph->setSolidBrush(MakeARGB(255, 180, 180, 180));//en gris
 	pLibgraph->drawEllipse(rectExterieur);
@@ -37,6 +46,7 @@ void CThermometre::afficher() {
 	//Afficher la température en haut du batton
 	std::string text = ss.str();
 	CText temperatureText(text, MakeARGB(255, 0, 0, 0), 20, CSize{ 0,0 });
-	temperatureText.draw({ 0,240.0f },true, 50.0f, 950.0f);
+	
+	temperatureText.draw({ 0, Cercle.m_ptTopLeft.m_fY + 20.f},true, 50.0f, Jauge.m_ptTopLeft.m_fX);
 	
 }

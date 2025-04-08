@@ -41,7 +41,7 @@ void CGraph::calculm_vPrect(CStation::sDonne newData, std::shared_ptr<CStation> 
 void CGraph::interact(float x, float y)
 {
 	bool collidedBatton = false;
-	for (std::shared_ptr<CBatton> batton : this->getData())
+	for (std::shared_ptr<CBatton> batton : this->getvBatton())
 	{
 		this->getLastData() = std::make_shared<CStation::sDonne>(data);
 		if (batton->collision(CRectangle{ CPoint{x,y},CSize{10,10} }) && batton->getPlage().size() != 0)

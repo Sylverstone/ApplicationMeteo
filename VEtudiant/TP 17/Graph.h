@@ -19,10 +19,10 @@ class CGraph : public CObjetGraphique
 	size_t nbYearInGroups;
 	std::shared_ptr<CStation> m_station;
 
-	using data_t = std::vector<std::shared_ptr<CBatton>>;
+	using m_vCBatton_t = std::vector<std::shared_ptr<CBatton>>;
 	using pLastData_t = std::shared_ptr<CStation::sDonne>;
 	//Vecteur de pointeur vers CRect
-	data_t m_vPRect;
+	m_vCBatton_t m_vPRect;
 	LegendGraphique legend = decennie;
 	CStation::sDonne data = {};
 	pLastData_t pLastData = nullptr;
@@ -70,6 +70,7 @@ public :
 	}
 	
 	void draw() const;
-	data_t getData() const { return m_vPRect; }
+	CStation::sDonne getSDonne() const { return data; }
+	m_vCBatton_t getvBatton() const { return m_vPRect; }
 };
 

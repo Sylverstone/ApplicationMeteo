@@ -34,7 +34,7 @@ public:
 	sDonne getDonnes() { return m_sDonnes; }
 	float getMax();
 
-	static float getMax(sDonne donne)
+	static float getMax(const sDonne& donne)
 	{
 		float max = (*donne.begin())->getTemp();
 		for (auto it = donne.begin(); it != donne.end(); it++)
@@ -45,6 +45,15 @@ public:
 		return max;
 	}
 
+	static float getMoyenne(const sDonne& donne)
+	{
+		float somme = 0;
+		for (auto it = donne.begin(); it != donne.end(); it++)
+		{
+			somme += (*it)->getTemp();
+		}
+		return somme / donne.size();
+	}
 	
 	sDonne getGroupedData(size_t yearPerData = 10);
 	sDonne getDataDecennie(int anneeCible, size_t yearPerData = 10);

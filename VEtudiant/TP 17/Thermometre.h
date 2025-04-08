@@ -1,27 +1,46 @@
 #pragma once
 
 #include "incLibGraph2.h"
+#include "CObjetGraphique.h"
 
 using namespace LibGraph2;
 
-class CThermometre
+class CThermometre 
+: public CObjetGraphique
 {
 public:
-	CThermometre(float tempMoy, float tempMax);
+	CThermometre(float tempMoy, float tempMax,float x = 900.f,float y = 50.f);
 	
 	//getters
 	float getMoy() const { return m_tempMoy; }
 	float getHauteur() const { return m_hauteurJauge; }
 
-	void afficher();
+	void draw() const override;
+	void interact(float x, float y) {}
+
+	void setTempMoy(float nTempMoy)
+	{
+		m_tempMoy = nTempMoy;
+	}
+
+	void setTempMax(float nTempMax)
+	{
+		m_tempMax = nTempMax;
+		calculHauteur();
+	}
+
 private:
+
+	void calculHauteur()
+	{
+		m_hauteurJauge = (m_tempMoy * 130.f) / m_tempMax;
+	}
+
 	float m_tempMoy;
 	float m_hauteurJauge;
+	float m_tempMax;
 
 	//rectangles à afficher
-	CRectangle rectExterieur{ CPoint{ 900.0f,50.0f }, CSize{ 150.0f, 250.0f } };//en gris
-	CRectangle rectInterieur{ CPoint{ 950.0f,100.0f }, CSize{ 50.0f, 150.0f } };//en blanc
-	CRectangle Jauge{ CPoint{ 950.0f, 230.0f - m_hauteurJauge }, CSize{ 50.0f, m_hauteurJauge } };//en rouge
-	CRectangle Cercle{ CPoint{ 940.0f, 220.0f }, CSize{ 70.0f, 70.0f } };//en rouge
+	
 };
 

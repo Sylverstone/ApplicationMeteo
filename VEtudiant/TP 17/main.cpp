@@ -15,6 +15,7 @@
 #include "Rect.h"
 #include "Graph.h"
 #include "Image.h"
+#include "Thermometre.h"
 
 using namespace LibGraph2;
 using highClock = std::chrono::high_resolution_clock;
@@ -34,7 +35,7 @@ struct trieParPriorite
     {
         if (a->getPriorite() == b->getPriorite())
             return a < b;
-        return a->getPriorite() < b->getPriorite();
+        return a->getPriorite() > b->getPriorite();
     }
 };
 
@@ -86,17 +87,21 @@ int APIENTRY _tWinMain(HINSTANCE hInstance,
         evt e;
         CSize size = pLibgraph->getSize();
 
-        std::shared_ptr<CGraph> graph  = std::make_shared<CGraph>( data,nbYearInGroups,station,100,200 );
+        std::shared_ptr<CGraph> graph = std::make_shared<CGraph>( data,nbYearInGroups,station,100,200 );
+
+        float max = CStation::getMax(graph->getSDonne());
+
+        std::shared_ptr<CThermometre> Thermometre = std::make_shared<CThermometre>(CStation::getMoyenne(graph->getSDonne()), CStation::getMax(graph->getSDonne()),1250.f,200.f);
 
         CImageQuit imageQuit{"quit.png",size.m_fWidth - 60,10,50,50};
-
         std::set<std::shared_ptr<CObjetGraphique>, trieParPriorite> AppComponents = { graph,
-            std::make_shared<CImageQuit>(imageQuit) };
+            std::make_shared<CImageQuit>(imageQuit), Thermometre};
 
         pLibgraph->show(size);
 
         CText title{"Bienvenue sur notre App",MakeARGB(255,255,255,255),30,size };
         highClock::time_point start = highClock::now();
+
         float rondX = 0;
         float rondY = 0;
         bool ctrlActive = false;
@@ -109,10 +114,11 @@ int APIENTRY _tWinMain(HINSTANCE hInstance,
         CText textConsigne(helpConsigne, MakeARGB(255, 255, 255, 255), 15, CSize{ 0,0 });
         CText ctrlSee("", MakeARGB(255, 0, 0, 0), 10, CSize{0,0});
         CText mouseDownSee = ctrlSee;
-        int i = 0;
+        
         while (pLibgraph->waitForEvent(e))
         {
-            i++;
+            Thermometre->setTempMax(CStation::getMax(graph->getSDonne()));
+            Thermometre->setTempMoy(CStation::getMoyenne(graph->getSDonne()));
             switch (e.type) //En fonction du type du dernier événement
             {
                 case evt_type::evtRefresh:
@@ -135,6 +141,8 @@ int APIENTRY _tWinMain(HINSTANCE hInstance,
                     }                    
                     title.draw({ 0,10 }, true);
                     textConsigne.draw({ graph->X(),graph->bottom() + 100});
+                    //Thermo.afficher();
+
                     pLibgraph->endPaint();//Raffraichissement de l'affichage (tout redessiner)
                     pLibgraph->askForRefresh();
                     break;                
@@ -145,6 +153,7 @@ int APIENTRY _tWinMain(HINSTANCE hInstance,
                     case 'P':
                         changeAmplitudeOfDecades(graph);
                         break;
+
                     case 'Z':
                         //CTRL+Z pour reculer dans le graph
                         if (ctrlActive)
@@ -154,8 +163,7 @@ int APIENTRY _tWinMain(HINSTANCE hInstance,
                                 std::shared_ptr<CGraph> tgraph = std::dynamic_pointer_cast<CGraph>(components);
                                 //verifier qu'on a atteint le graph
                                 if (tgraph != nullptr)
-                                   tgraph->GoBackData();
-                                
+                                   tgraph->GoBackData();                                
                             }
                         }
                         break;
@@ -166,6 +174,7 @@ int APIENTRY _tWinMain(HINSTANCE hInstance,
                         exit(EXIT_SUCCESS);
                         break;
 
+                    //CTRL
                     case 162:
                         ctrlActive = true;
                         break;
@@ -205,9 +214,7 @@ int APIENTRY _tWinMain(HINSTANCE hInstance,
                         {
                             graph->setX(rondX); 
                             graph->setY(rondY);
-                        }
-                                                    
-                        
+                        }                                                    
                     }
                     break;
 
