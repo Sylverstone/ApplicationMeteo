@@ -16,6 +16,7 @@ void CGraph::calculm_vPrect(CStation::sDonne newData, std::shared_ptr<CStation> 
 {
 	if (!canZoom)
 		pLastData = std::make_shared<CStation::sDonne>(data);
+	data = newData;
 	clear();
 	float tempMax = CStation::getMax(newData);
 	for (CStation::sDonne::const_iterator it = newData.begin(); it != newData.end(); it++)
@@ -50,7 +51,11 @@ void CGraph::interact(float x, float y)
 		}
 	}
 	if (!collidedBatton)
+	{
+		m_x = x; m_y = y;
 		moveGraph = true;
+	}
+		
 }
 
 void CGraph::draw() const

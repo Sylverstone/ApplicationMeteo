@@ -52,10 +52,10 @@ void changeAmplitudeOfDecades(std::shared_ptr<CGraph> graph)
     if(pLibgraph->guiGetValue(a, "Saisie", "Entrez l'amplitude"))
         if (a >= 7 && a <= 20)
         {
+            graph->GoBackData();
             graph->setNbYearInGroups(a);
             pLibgraph->askForRefresh();
-        }
-            
+        }            
 }
 
 int APIENTRY _tWinMain(HINSTANCE hInstance,
@@ -151,18 +151,11 @@ int APIENTRY _tWinMain(HINSTANCE hInstance,
                         {
                             for (std::shared_ptr<CObjetGraphique> components : AppComponents)
                             {
-                                std::shared_ptr<CGraph> graph = std::dynamic_pointer_cast<CGraph>(components);
+                                std::shared_ptr<CGraph> tgraph = std::dynamic_pointer_cast<CGraph>(components);
                                 //verifier qu'on a atteint le graph
-                                if (graph != nullptr)
-                                {
-                                    //si oui alors on reviens en arrière
-                                    if (graph->getLastData() != nullptr)
-                                    {
-                                        data = *graph->getLastData();
-                                        graph->calculm_vPrect(data, std::make_shared<CStation>(station), true);
-                                        graph->getLastData() = nullptr;
-                                    }
-                                }
+                                if (tgraph != nullptr)
+                                   tgraph->GoBackData();
+                                
                             }
                         }
                         break;
@@ -209,7 +202,11 @@ int APIENTRY _tWinMain(HINSTANCE hInstance,
                         rondX = static_cast<float>(e.x);
                         rondY = static_cast<float>(e.y);
                         if (mouseDown && graph->getMoveGraph())
-                            graph->setX(rondX); graph->setY(rondY);                        
+                        {
+                            graph->setX(rondX); 
+                            graph->setY(rondY);
+                        }
+                                                    
                         
                     }
                     break;

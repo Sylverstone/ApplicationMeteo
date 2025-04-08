@@ -33,6 +33,7 @@ public :
 
 	void setMoveGraph(bool nMoveGraph) { moveGraph = nMoveGraph; }
 	bool getMoveGraph() const { return moveGraph; }
+
 	CGraph(const CStation::sDonne& setPDonne, size_t nbYearPerGroups, const CStation& station, float x = 0, float y = 0);
 
 	void calculm_vPrect(CStation::sDonne newData, std::shared_ptr<CStation> station, bool canZoom = true);
@@ -59,6 +60,14 @@ public :
 		m_vPRect = {};
 	}
 
+	void GoBackData()
+	{
+		if (pLastData != nullptr)//si oui alors on reviens en arrière
+		{
+			calculm_vPrect(*pLastData, m_station, true);
+			getLastData() = nullptr;
+		}
+	}
 	
 	void draw() const;
 	data_t getData() const { return m_vPRect; }
